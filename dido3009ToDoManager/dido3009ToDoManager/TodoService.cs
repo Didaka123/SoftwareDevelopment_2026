@@ -8,34 +8,38 @@ namespace dido3009ToDoManager
 {
     internal class TodoService
     {
-        private readonly static List<TodoItem> todos = new List<TodoItem>();
-        private static int nextId = 1;
+        //private readonly List<TodoItem> todos = new List<TodoItem>();
+        //private int nextId = 1;
 
-        public List<TodoItem> GetAll()
+        private readonly TodoStorage storage;
+
+        public TodoService(TodoStorage storage)
         {
-            return todos;
+            this.storage = storage;
+        }
+        public IReadOnlyList<TodoItem> GetAll()
+        {
+            return storage.Todos;
+        }
+
+        public void Add(string title, string description, DateTime dueDate)
+        {
+            TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
+            storage.Todos.Add(todoItem);
+            storage.NextId++;
         }
 
         public TodoItem FindById(int id)
         {
-            TodoItem targetTodo = null;
-            foreach (TodoItem todoItem in todos)
+            foreach (TodoItem todo in storage.Todos)
             {
-                if (todoItem.Id == id)
+                if (todo.Id == id)
                 {
-                    return todoItem;
+                    return todo;
                 }
-
             }
+
             return null;
-        }
-
-
-        public void Add(string title, string description, DateTime dueDate)
-        {
-            TodoItem todoItem = new TodoItem(nextId, title, description, dueDate);
-            todos.Add(todoItem);
-            nextId++;
         }
 
         public void Complete(int id)
@@ -43,20 +47,20 @@ namespace dido3009ToDoManager
             TodoItem completedTask = FindById(id);
 
             if (completedTask == null)
-                throw new ArgumentException("Няма задача с такова id.");
+                throw new ArgumentException("Няма задача с такова ID");
 
             completedTask.Completed();
-
-            
         }
 
         public void Delete(int id)
         {
             TodoItem deleteTask = FindById(id);
+
             if (deleteTask == null)
-            throw new ArgumentException("Няма задача с такова id.");
-            
-            todos.Remove(deleteTask);
+                throw new ArgumentException("Няма задача с такова ID");
+
+            storage.Todos.Remove(deleteTask);
+
         }
     } 
 }
