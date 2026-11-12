@@ -14,8 +14,8 @@ namespace dido3009ToDoManager
 
             static void Main(string[] args)
             {
-                TodoStorage storage = new TodoStorage();
-                TodoService service = new TodoService(storage);
+                FileStorage fileStorage = new FileStorage("todos.json");
+                TodoService service = new TodoService(fileStorage);
                 while (true)
                 {
                     Menu();
@@ -28,7 +28,7 @@ namespace dido3009ToDoManager
                             case "2": { ListAllTodos(service); break; }
                             case "3": { CompleteTodo(service); break; }
                             case "4": { DeleteTodo(service); break; }
-                            case "5": { Console.WriteLine("Край на програмата"); Console.ReadLine(); return; }
+                            case "x": { Console.WriteLine("Край на програмата"); Console.ReadLine(); return; }
                             default: { Console.WriteLine("Невалиден избор."); break; }
                         }
                     }

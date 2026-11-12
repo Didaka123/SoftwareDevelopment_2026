@@ -3,15 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace dido3009ToDoManager
 {
     internal class TodoItem
     {
+       
         private string title;
         private DateTime dueDate;
         private bool isCompleted;
 
+        [JsonInclude]
         public int Id { get; private set; }
         public string Title
         {
@@ -42,6 +45,7 @@ namespace dido3009ToDoManager
                 dueDate = value;
             }
         }
+        [JsonInclude]
         public bool IsCompleted
         {
             get
@@ -52,6 +56,9 @@ namespace dido3009ToDoManager
             {
                 isCompleted = value;
             }
+        }
+        public TodoItem()
+        {
         }
 
         public TodoItem(int id, string title, string description, DateTime dueDate)
