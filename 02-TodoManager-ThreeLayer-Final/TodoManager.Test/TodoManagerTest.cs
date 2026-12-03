@@ -41,10 +41,26 @@ namespace TodoManager.Test
             //Assert
             Assert.That(todo, Is.Not.Null);
             Assert.That(todo!.IsCompleted, Is.EqualTo(expectedStatus));
-            Assert.That(todo.DueDate, Is.EqualTo(dueDate)); 
+            Assert.That(todo.DueDate, Is.EqualTo(dueDate));
 
 
 
         }
+
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase(" A ")]
+        [TestCase(" AB ")]
+
+        public void Title_WhenInvalid_ThrowArgumentException(string title)
+        {
+            //Arrange
+            TodoItem todo = new TodoItem(1, "Учебна задача","", DateTime.Today);
+
+            //Act and Assert
+
+            Assert.Throws<ArgumentException>(() => todo.Title = title);
+        }
+        
     }
 }
